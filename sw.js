@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mintkit-cache-v1';
+const CACHE_NAME = 'mintkit-brutal-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,15 +7,14 @@ const CORE_ASSETS = [
   './app.js',
   './manifest.json',
   './icons/favicon.svg',
+  './icons/favicon-32.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
   self.skipWaiting();
 });
 
@@ -34,11 +33,11 @@ self.addEventListener('fetch', (event) => {
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request)
-        .then((response) => {
-          if (!response || response.status !== 200) return response;
-          const clone = response.clone();
+        .then((res) => {
+          if (!res || res.status !== 200) return res;
+          const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-          return response;
+          return res;
         })
         .catch(() => caches.match('./index.html'));
     })

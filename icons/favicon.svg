@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#10B981"/>
-      <stop offset="100%" stop-color="#059669"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#mintGrad)"/>
-  <path d="M17 45V19L32 34L47 19V45" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="44" r="3.2" fill="#D1FAE5"/>
+  <rect x="8" y="8" width="52" height="52" rx="12" fill="#111827"/>
+  <rect x="4" y="4" width="52" height="52" rx="12" fill="#34D399" stroke="#111827" stroke-width="3.5"/>
+  <path d="M16 42V18H22.5L30 29.5L37.5 18H44V42H38V27.5L30 38.5L22 27.5V42H16Z" fill="#111827"/>
+  <circle cx="30" cy="43.5" r="3.6" fill="#FDE047" stroke="#111827" stroke-width="2"/>
 </svg>

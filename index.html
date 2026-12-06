@@ -3,68 +3,116 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Mintkit — Local-First Utility PWA</title>
-  <meta name="description" content="Images, PDFs, JSON, ZIPs, QR codes and everyday tools. 100% local in your browser—your files never leave your device." />
-  <meta name="theme-color" content="#10B981" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)</title>
+  <meta name="title" content="Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)" />
+  <meta name="description" content="Compress images, merge or split PDFs, convert PNG/WebP, format JSON, generate QR codes, and create ZIP archives 100% locally in your browser. Zero file uploads, zero ads, offline-ready PWA." />
+  <meta name="keywords" content="Mintkit, local PDF tools, offline image compressor, merge PDF no upload, JSON formatter, ZIP creator, QR code generator, privacy utility PWA, client side tools" />
+  <meta name="author" content="Mintkit Studio" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#34D399" />
+  <link rel="canonical" href="https://mintkit.vercel.app/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mintkit.vercel.app/" />
+  <meta property="og:site_name" content="Mintkit" />
+  <meta property="og:title" content="Mintkit — Free Local-First Utility Studio PWA" />
+  <meta property="og:description" content="Drop or paste any PDF, Image, JSON, or ZIP. Processed 100% inside your browser—your files never leave your device." />
+  <meta property="og:image" content="./icons/og-image.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mintkit — Free Local-First Utility Studio PWA" />
+  <meta name="twitter:description" content="12+ fast, ad-free PDF, Image, Dev & File tools that run 100% locally in your browser. Works offline." />
+  <meta name="twitter:image" content="./icons/og-image.png" />
+
+  <!-- Favicons & PWA Manifest -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="./styles.css" />
+
+  <!-- JSON-LD Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mintkit",
+    "url": "https://mintkit.vercel.app/",
+    "description": "Free, local-first utility PWA for compressing images, merging and splitting PDFs, formatting JSON, generating QR codes, and managing ZIP archives directly in the browser with zero uploads.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (Web, Android, iOS, Windows, macOS)",
+    "browserRequirements": "Requires JavaScript and modern HTML5 browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "featureList": [
+      "Universal Drop & Paste Auto-Detector",
+      "Offline Image Compressor & Converter",
+      "Client-Side PDF Merge, Split & Images to PDF",
+      "JSON Formatter & Validator",
+      "ZIP Creator & Extractor",
+      "QR Code & Secure Password Generator"
+    ]
+  }
+  </script>
 </head>
 <body>
   <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <button class="brand-btn" id="brandHomeBtn" aria-label="Mintkit Home">
-        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hdrGrad" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#10B981"/>
-              <stop offset="100%" stop-color="#059669"/>
-            </linearGradient>
-          </defs>
-          <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#hdrGrad)"/>
-          <path d="M17 45V19L32 34L47 19V45" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="32" cy="44" r="3.2" fill="#D1FAE5"/>
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="8" y="8" width="52" height="52" rx="12" fill="#111827"/>
+          <rect x="4" y="4" width="52" height="52" rx="12" fill="#34D399" stroke="#111827" stroke-width="3.5"/>
+          <path d="M16 42V18H22.5L30 29.5L37.5 18H44V42H38V27.5L30 38.5L22 27.5V42H16Z" fill="#111827"/>
+          <circle cx="30" cy="43.5" r="3.6" fill="#FDE047" stroke="#111827" stroke-width="2"/>
         </svg>
         <div>
           <span class="brand-name">Mintkit</span>
-          <span class="brand-tag">Local Studio</span>
+          <span class="brand-tag">Local PWA</span>
         </div>
       </button>
 
-      <button class="search-trigger" id="desktopSearchBtn">
+      <button class="search-trigger" id="desktopSearchBtn" aria-label="Search tools">
         <span class="search-trigger-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           Search tools...
         </span>
         <span class="kbd">Ctrl K</span>
       </button>
 
-      <div class="header-actions">
+      <nav class="header-actions" aria-label="Primary actions">
         <button class="icon-btn mobile-search-btn" id="mobileSearchBtn" aria-label="Search tools">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
 
-        <button class="btn btn-primary" id="installBtn" title="Install Mintkit App">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <button class="btn btn-primary" id="installBtn" title="Install Mintkit PWA">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span>Install</span>
         </button>
 
-        <button class="btn btn-surface" id="supportBtn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#10B981" stroke="#10B981" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          <span>Support</span>
+        <button class="btn btn-butter" id="supportBtn">
+          <span>♥ Support</span>
         </button>
 
-        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle theme"></button>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode"></button>
 
-        <button class="icon-btn" id="settingsBtn" aria-label="Settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <button class="icon-btn" id="settingsBtn" aria-label="App settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
-      </div>
+      </nav>
     </div>
   </header>
 
@@ -72,33 +120,40 @@
   <main class="container">
     <!-- Dashboard View -->
     <div id="dashboardView">
-      <h1 class="hero-title">Everything you need, right in your browser.</h1>
-      <p class="hero-sub">Fast, modular tools for PDFs, images, code, and files—processed 100% locally with zero uploads.</p>
+      <section class="hero-wrap">
+        <div class="hero-badge">⚡ 100% BROWSER-LOCAL · ZERO UPLOADS</div>
+        <h1 class="hero-title">
+          Everyday tools, <span class="hero-highlight">built to run locally.</span>
+        </h1>
+        <p class="hero-sub">
+          Compress images, merge or split PDFs, format JSON, generate QR codes, and unpack ZIPs right on your device—fast, ad-free, and offline-ready.
+        </p>
+      </section>
 
       <!-- Universal Drop Zone -->
-      <section class="drop-zone" id="universalDropZone">
+      <section class="drop-zone" id="universalDropZone" aria-label="Universal file drop and paste zone">
         <input type="file" id="universalFileInput" class="hidden" />
         <div id="dropEmptyState" class="drop-empty">
           <div class="drop-empty-left">
             <div class="drop-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
             </div>
             <div>
-              <div class="drop-title">Universal Drop — Drop, pick, or paste (Ctrl+V) anything</div>
-              <div class="drop-desc">PDF, PNG/JPG/WebP, JSON, ZIP, or pasted text. Auto-detects type and shows matching actions.</div>
+              <h2 class="drop-title">Universal Drop — Drop, pick, or paste (Ctrl+V) anything</h2>
+              <p class="drop-desc">PDF, PNG/JPG/WebP, JSON, ZIP, or copied text. Auto-detects type and surfaces matching actions.</p>
             </div>
           </div>
           <span class="local-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            100% Local · No Upload
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            Files Stay On Device
           </span>
         </div>
 
         <div id="dropDetectedState" class="hidden">
           <div class="drop-detected-head">
             <div class="drop-file-info">
-              <div class="drop-icon-wrap" style="width:42px;height:42px;border-radius:12px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+              <div class="drop-icon-wrap" style="width:44px;height:44px;border-radius:12px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
               </div>
               <div style="min-width:0;">
                 <div class="drop-file-name" id="detectedFileName"></div>
@@ -106,45 +161,42 @@
               </div>
             </div>
             <button class="icon-btn" id="clearDropBtn" aria-label="Clear dropped file">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
-          <div class="drop-actions-label">Detected matching actions</div>
+          <div class="drop-actions-label">Matching Actions Detected</div>
           <div class="drop-actions-list" id="detectedActionsList"></div>
         </div>
       </section>
 
       <!-- Pinned Tools -->
       <section id="pinnedSection" class="hidden">
-        <div class="section-label">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          Pinned Quick Access
-        </div>
+        <div class="section-label">★ Pinned Quick Access</div>
         <div class="pinned-strip" id="pinnedStrip"></div>
       </section>
 
       <!-- Category Filter -->
-      <div class="category-bar" id="categoryBar"></div>
+      <div class="category-bar" id="categoryBar" role="tablist" aria-label="Tool categories"></div>
 
-      <!-- Bento Grid -->
-      <div class="bento-grid" id="toolGrid"></div>
+      <!-- Bento Tool Grid -->
+      <section class="bento-grid" id="toolGrid" aria-label="Available tools"></section>
     </div>
 
     <!-- Tool Workspace View -->
-    <div id="workspaceView" class="workspace hidden">
+    <article id="workspaceView" class="workspace hidden">
       <div class="workspace-head">
         <div class="workspace-title-group">
-          <button class="btn btn-surface" id="backHomeBtn" style="padding:10px;" aria-label="Back">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <button class="btn btn-surface" id="backHomeBtn" style="padding:10px;" aria-label="Back to dashboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
           </button>
           <div>
-            <h1 id="workspaceTitle" style="font-size:20px;font-weight:700;line-height:1.2;"></h1>
+            <h1 id="workspaceTitle" style="font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.15;"></h1>
             <p id="workspaceDesc" style="font-size:13px;color:var(--text-muted);"></p>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
           <span class="local-pill">Runs locally</span>
-          <button class="btn btn-surface" id="workspacePinBtn"></button>
+          <button class="btn btn-butter" id="workspacePinBtn"></button>
         </div>
       </div>
 
@@ -152,34 +204,34 @@
 
       <div class="workspace-support">
         <span>Processed privately on your device — zero ads, zero tracking.</span>
-        <button id="workspaceSupportBtn" style="background:none;border:none;color:var(--mint-text);font-weight:600;cursor:pointer;font-size:12.5px;">
+        <button id="workspaceSupportBtn" class="btn btn-surface" style="padding:6px 12px;font-size:12px;">
           Saved you time? Support Mintkit ♥
         </button>
       </div>
-    </div>
+    </article>
   </main>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong style="color:var(--text);">Mintkit</strong> · 100% Local-First PWA</div>
+      <div><strong style="font-family:var(--font-display);color:var(--text);">Mintkit</strong> · 100% Local-First Utility PWA</div>
       <div class="footer-links">
         <button data-info="privacy">Privacy Policy</button>
         <button data-info="terms">Terms</button>
         <button data-info="contact">Contact</button>
-        <button id="footerSupportBtn" style="color:var(--mint-text);font-weight:600;">Support via UPI</button>
+        <button id="footerSupportBtn" style="color:var(--mint-deep);">Support via UPI ♥</button>
       </div>
     </div>
   </footer>
 
   <!-- Search Modal (Ctrl + K) -->
-  <div class="modal-backdrop align-top hidden" id="searchModal">
+  <div class="modal-backdrop align-top hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="Search tools">
     <div class="modal-card" style="max-width:520px;">
       <div class="search-input-bar">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         <input type="text" id="searchInput" placeholder="Search PDF, compress, JSON, QR, ZIP..." autocomplete="off" />
-        <button class="icon-btn" data-close-modal="searchModal" aria-label="Close">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <button class="icon-btn" data-close-modal="searchModal" aria-label="Close search" style="width:32px;height:32px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="search-results" id="searchResults"></div>
@@ -187,49 +239,45 @@
   </div>
 
   <!-- Support / Donation Modal -->
-  <div class="modal-backdrop hidden" id="supportModal">
+  <div class="modal-backdrop hidden" id="supportModal" role="dialog" aria-modal="true" aria-label="Support Mintkit">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">
-          <span style="width:32px;height:32px;border-radius:10px;background:var(--mint-soft);color:var(--mint);display:inline-flex;align-items:center;justify-content:center;">♥</span>
+          <span style="width:32px;height:32px;border-radius:9px;background:var(--mint);border:2px solid var(--ink);color:#111827;display:inline-flex;align-items:center;justify-content:center;">♥</span>
           Support Mintkit
         </div>
-        <button class="icon-btn" data-close-modal="supportModal" aria-label="Close">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <button class="icon-btn" data-close-modal="supportModal" aria-label="Close support modal" style="width:34px;height:34px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <p>Mintkit is <strong>100% free, ad-free, and runs locally</strong> on your device with zero uploads. If it saved you time, you can support its development with any amount you like.</p>
+        <p>Mintkit is <strong>100% free, ad-free, and runs locally</strong> on your device with zero uploads. If it saved you time, you can buy me a chai or support development with any amount you like.</p>
 
         <div class="list-item" style="margin-bottom:14px;">
           <div style="min-width:0;">
-            <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">UPI ID</div>
-            <div class="mono" style="font-weight:600;color:var(--text);">rudsigeamer-1@okicici</div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">UPI ID</div>
+            <div class="mono" style="font-weight:700;color:var(--text);">rudsigeamer-1@okicici</div>
           </div>
-          <button class="btn btn-surface" id="copyUpiBtn" style="padding:7px 12px;font-size:12px;">Copy</button>
+          <button class="btn btn-butter" id="copyUpiBtn" style="padding:7px 12px;font-size:12px;">Copy</button>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <a href="upi://pay?pa=rudsigeamer-1@okicici&pn=Mintkit&cu=INR" class="btn btn-primary" style="padding:11px;">
             Pay via UPI App
           </a>
-          <button class="btn btn-subtle" id="toggleQrBtn" style="padding:11px;">
+          <button class="btn btn-surface" id="toggleQrBtn" style="padding:11px;">
             Show QR Code
           </button>
         </div>
 
-        <!-- Expandable Branded Mintkit QR Card -->
+        <!-- Expandable Branded Mintkit Neo-Brutalist QR Card -->
         <div id="qrCardContainer" class="qr-card-shell hidden">
           <div class="qr-card-brand">
-            <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
-              <defs>
-                <linearGradient id="qrGrad1" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/>
-                </linearGradient>
-              </defs>
-              <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#qrGrad1)"/>
-              <path d="M17 45V19L32 34L47 19V45" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="32" cy="44" r="3.2" fill="#D1FAE5"/>
+            <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="8" y="8" width="52" height="52" rx="12" fill="#111827"/>
+              <rect x="4" y="4" width="52" height="52" rx="12" fill="#34D399" stroke="#111827" stroke-width="3.5"/>
+              <path d="M16 42V18H22.5L30 29.5L37.5 18H44V42H38V27.5L30 38.5L22 27.5V42H16Z" fill="#111827"/>
+              <circle cx="30" cy="43.5" r="3.6" fill="#FDE047" stroke="#111827" stroke-width="2"/>
             </svg>
             <span>Mintkit</span>
           </div>
@@ -238,10 +286,10 @@
             <div class="qr-canvas-wrap">
               <div id="upiQrMount"></div>
               <div class="qr-center-badge">
-                <svg width="32" height="32" viewBox="0 0 64 64" fill="none">
-                  <rect x="2" y="2" width="60" height="60" rx="16" fill="#10B981"/>
-                  <path d="M17 45V19L32 34L47 19V45" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="32" cy="44" r="3.2" fill="#D1FAE5"/>
+                <svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="4" y="4" width="56" height="56" rx="13" fill="#34D399" stroke="#111827" stroke-width="4"/>
+                  <path d="M16 44V18H23L32 31L41 18H48V44H41.5V28.5L32 40.5L22.5 28.5V44H16Z" fill="#111827"/>
+                  <circle cx="32" cy="45.5" r="3.5" fill="#FDE047" stroke="#111827" stroke-width="2"/>
                 </svg>
               </div>
             </div>
@@ -252,19 +300,19 @@
         </div>
 
         <p style="font-size:11px;text-align:center;margin-top:14px;margin-bottom:0;">
-          Voluntary, non-refundable tip to support an independent utility project.
+          Voluntary, non-refundable tip to support an independent open utility project.
         </p>
       </div>
     </div>
   </div>
 
   <!-- Info / Legal / Settings Modal -->
-  <div class="modal-backdrop hidden" id="infoModal">
+  <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title" id="infoModalTitle"></div>
-        <button class="icon-btn" data-close-modal="infoModal" aria-label="Close">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <button class="icon-btn" data-close-modal="infoModal" aria-label="Close modal" style="width:34px;height:34px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="modal-body" id="infoModalBody"></div>

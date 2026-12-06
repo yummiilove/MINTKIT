@@ -20,10 +20,10 @@ function applyTheme() {
   const isDark = state.theme === 'dark';
   document.documentElement.classList.toggle('dark', isDark);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0B0F14' : '#10B981');
+  if (meta) meta.setAttribute('content', isDark ? '#111318' : '#34D399');
   $('themeToggleBtn').innerHTML = isDark
-    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
-    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>'
+    : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
   localStorage.setItem('mintkit_theme', state.theme);
 }
 
@@ -47,6 +47,8 @@ function renderCategories() {
     const btn = document.createElement('button');
     btn.className = 'cat-pill' + (state.category === c.id ? ' active' : '');
     btn.textContent = c.label;
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-selected', state.category === c.id ? 'true' : 'false');
     btn.onclick = () => {
       state.category = c.id;
       renderDashboard();
@@ -69,7 +71,7 @@ function renderPinned() {
     const btn = document.createElement('button');
     btn.className = 'pinned-chip';
     btn.innerHTML = `
-      <span class="tool-badge cat-${tool.category}" style="width:28px;height:28px;border-radius:9px;">
+      <span class="tool-badge cat-${tool.category}" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
         ${TOOL_ICONS[tool.icon]}
       </span>
       <span>${tool.name}</span>
@@ -87,11 +89,12 @@ function renderGrid() {
     const isPinned = state.pinned.includes(tool.id);
     const card = document.createElement('div');
     card.className = 'tool-card';
+    card.setAttribute('tabindex', '0');
     card.innerHTML = `
       <div class="tool-card-top">
         <div class="tool-badge cat-${tool.category}">${TOOL_ICONS[tool.icon]}</div>
-        <button class="pin-btn ${isPinned ? 'pinned' : ''}" aria-label="Pin tool">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <button class="pin-btn ${isPinned ? 'pinned' : ''}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${tool.name}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </button>
       </div>
       <div>
@@ -104,6 +107,7 @@ function renderGrid() {
       togglePin(tool.id);
     };
     card.onclick = () => openTool(tool.id);
+    card.onkeydown = (e) => { if (e.key === 'Enter') openTool(tool.id); };
     grid.appendChild(card);
   });
 }
@@ -129,6 +133,7 @@ function openTool(id, payload = null) {
   $('workspaceView').classList.remove('hidden');
   $('workspaceTitle').textContent = tool.name;
   $('workspaceDesc').textContent = tool.desc;
+  document.title = `${tool.name} — Mintkit Local PWA`;
   updateWorkspacePinBtn();
 
   const mount = $('toolMount');
@@ -139,6 +144,7 @@ function openTool(id, payload = null) {
 
 function goHome() {
   state.activeToolId = null;
+  document.title = 'Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)';
   $('workspaceView').classList.add('hidden');
   $('dashboardView').classList.remove('hidden');
 }
@@ -158,7 +164,7 @@ function showDetectedPayload(payload, label, meta, matchedTools) {
     const btn = document.createElement('button');
     btn.className = 'btn btn-primary';
     btn.style.fontSize = '12.5px';
-    btn.innerHTML = `${tool.name} →`;
+    btn.textContent = `${tool.name} →`;
     btn.onclick = (e) => {
       e.stopPropagation();
       const p = state.droppedPayload;
@@ -191,12 +197,12 @@ function handleIncomingFile(file) {
 function handleIncomingText(text) {
   if (!text || !text.trim()) return;
   const trimmed = text.trim();
-  const preview = trimmed.length > 60 ? trimmed.slice(0, 60) + '…' : trimmed;
+  const preview = trimmed.length > 56 ? trimmed.slice(0, 56) + '…' : trimmed;
   const matched = matchToolsForText(trimmed);
   showDetectedPayload(
     { text: trimmed },
     `Pasted Text: "${preview}"`,
-    `${trimmed.length} characters · Auto-detected`,
+    `${trimmed.length} chars · Auto-detected`,
     matched
   );
 }
@@ -218,10 +224,10 @@ function renderSearch(query = '') {
     btn.className = 'search-item';
     btn.innerHTML = `
       <div>
-        <div style="font-size:14px;font-weight:600;color:var(--text);">${tool.name}</div>
+        <div style="font-family:var(--font-display);font-size:14.5px;font-weight:700;color:var(--text);">${tool.name}</div>
         <div style="font-size:12px;color:var(--text-muted);">${tool.desc}</div>
       </div>
-      <span style="color:var(--mint);font-weight:600;">→</span>
+      <span style="font-weight:700;">→</span>
     `;
     btn.onclick = () => {
       closeModal('searchModal');
@@ -258,8 +264,8 @@ function openInfoModal(type) {
       <ul>
         <li><strong>100% Client-Side Processing:</strong> Every image, PDF, ZIP, JSON, and text operation runs directly inside your browser.</li>
         <li><strong>Zero Cloud Uploads:</strong> Mintkit has no backend file server. Nothing you drop, paste, or create is sent over the internet.</li>
-        <li><strong>No Accounts or Tracking:</strong> No login walls, no ads, and no analytics scripts tracking your activity.</li>
-        <li><strong>Local Preferences Only:</strong> Only your pinned favorite tools and light/dark theme choice are saved in browser <code class="mono">localStorage</code>.</li>
+        <li><strong>No Accounts or Tracking:</strong> No login walls, no ads, and no third-party analytics tracking your activity.</li>
+        <li><strong>Local Preferences Only:</strong> Only your pinned favorite tools and theme choice are saved in browser <code class="mono">localStorage</code>.</li>
       </ul>
     `;
   } else if (type === 'terms') {
@@ -276,20 +282,20 @@ function openInfoModal(type) {
     bodyEl.innerHTML = `
       <p>Found a bug, have feedback, or want a new local tool added to Mintkit? Email directly:</p>
       <div class="panel" style="margin-bottom:14px;">
-        <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Direct Email</div>
-        <a href="mailto:rudsigeamer@gmail.com" style="font-size:15px;font-weight:700;color:var(--mint-text);text-decoration:none;">rudsigeamer@gmail.com</a>
+        <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Direct Email</div>
+        <a href="mailto:rudsigeamer@gmail.com" style="font-size:15px;font-weight:700;color:var(--text);text-decoration:underline;">rudsigeamer@gmail.com</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Bug%20Report" class="btn btn-subtle" style="font-size:12px;">Report Bug</a>
-        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Tool%20Request" class="btn btn-subtle" style="font-size:12px;">Request Tool</a>
-        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Feedback" class="btn btn-subtle" style="font-size:12px;">Feedback</a>
+        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Bug%20Report" class="btn btn-surface" style="font-size:12px;">Report Bug</a>
+        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Tool%20Request" class="btn btn-butter" style="font-size:12px;">Request Tool</a>
+        <a href="mailto:rudsigeamer@gmail.com?subject=Mintkit%20Feedback" class="btn btn-primary" style="font-size:12px;">Feedback</a>
       </div>
     `;
   } else if (type === 'settings') {
     titleEl.textContent = 'Settings & Offline Status';
     bodyEl.innerHTML = `
       <div class="panel" style="margin-bottom:16px;">
-        <strong style="color:${online ? 'var(--mint-text)' : 'var(--amber)'};">${online ? '● Online · Offline Ready' : '● Offline Mode Active'}</strong>
+        <strong>${online ? '● Online · Offline Ready' : '● Offline Mode Active'}</strong>
         <div style="font-size:12px;margin-top:4px;">Core tools work locally even without internet once cached.</div>
       </div>
       <button class="btn btn-danger" id="resetLocalBtn" style="width:100%;padding:11px;">
@@ -298,12 +304,14 @@ function openInfoModal(type) {
     `;
     setTimeout(() => {
       const resetBtn = $('resetLocalBtn');
-      if (resetBtn) resetBtn.onclick = () => {
-        localStorage.removeItem('mintkit_pinned');
-        state.pinned = [];
-        renderDashboard();
-        closeModal('infoModal');
-      };
+      if (resetBtn) {
+        resetBtn.onclick = () => {
+          localStorage.removeItem('mintkit_pinned');
+          state.pinned = [];
+          renderDashboard();
+          closeModal('infoModal');
+        };
+      }
     }, 0);
   } else if (type === 'installHelp') {
     titleEl.textContent = isIOS ? 'Install Mintkit on iPhone / iPad' : 'Install Mintkit App';
@@ -313,7 +321,7 @@ function openInfoModal(type) {
         <li>Tap the <strong>Share</strong> button (or browser menu <strong>⋮</strong>).</li>
         <li>Choose <strong>Add to Home Screen</strong> or <strong>Install App</strong>.</li>
       </ol>
-      <p style="font-size:12px;">Tip: Automatic one-tap install works when hosted over HTTPS (such as Vercel, Netlify, or GitHub Pages).</p>
+      <p style="font-size:12px;">Tip: One-tap native install activates automatically when hosted over HTTPS (Vercel, Netlify, or GitHub Pages).</p>
     `;
   }
   openModal('infoModal');
@@ -375,7 +383,7 @@ function init() {
         text: UPI_URI,
         width: 210,
         height: 210,
-        colorDark: '#0F172A',
+        colorDark: '#111827',
         colorLight: '#FFFFFF',
         correctLevel: QRCode.CorrectLevel.H,
       });
@@ -399,7 +407,7 @@ function init() {
   dropZone.ondrop = (e) => {
     e.preventDefault();
     dropZone.classList.remove('dragging');
-    const file = e.dataTransfer.files?.[0];
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
     if (file) handleIncomingFile(file);
   };
   $('clearDropBtn').onclick = (e) => {
@@ -410,16 +418,16 @@ function init() {
   /* Global Paste (Files OR Text) */
   window.addEventListener('paste', (e) => {
     if (state.activeToolId) return;
-    const tag = document.activeElement?.tagName;
+    const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
-    const items = Array.from(e.clipboardData?.items || []);
+    const items = Array.from((e.clipboardData && e.clipboardData.items) || []);
     const fileItem = items.find((i) => i.kind === 'file');
     if (fileItem) {
       const f = fileItem.getAsFile();
       if (f) { handleIncomingFile(f); return; }
     }
-    const text = e.clipboardData?.getData('text');
+    const text = e.clipboardData ? e.clipboardData.getData('text') : '';
     if (text) handleIncomingText(text);
   });
 
@@ -460,7 +468,7 @@ function init() {
     }
   };
 
-  /* Register Service Worker (when served via HTTP/HTTPS) */
+  /* Register Service Worker when served via HTTP/HTTPS */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }

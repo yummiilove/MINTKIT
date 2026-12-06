@@ -1,4 +1,4 @@
-/* Mintkit Modular Client-Side Tools (Zero npm install) */
+/* Mintkit Modular Client-Side Tools — Zero npm install */
 
 const _loadedScripts = {};
 function loadScriptOnce(url) {
@@ -8,7 +8,7 @@ function loadScriptOnce(url) {
     s.src = url;
     s.async = true;
     s.onload = () => resolve();
-    s.onerror = () => reject(new Error('Failed to load library. Check your internet connection once to cache it offline.'));
+    s.onerror = () => reject(new Error('Could not load library. Connect to the internet once so Mintkit can cache it offline.'));
     document.head.appendChild(s);
   });
   return _loadedScripts[url];
@@ -31,26 +31,28 @@ function downloadBlob(blob, filename) {
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 const TOOL_ICONS = {
-  image: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
-  convert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
-  merge: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>',
-  split: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>',
-  json: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>',
-  qr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>',
-  key: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
-  zip: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
-  text: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>',
-  palette: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
-  code: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+  image: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>',
+  convert: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>',
+  merge: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>',
+  split: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>',
+  json: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>',
+  qr: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/></svg>',
+  key: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+  zip: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>',
+  text: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" x2="15" y1="20" y2="20"/><line x1="12" x2="12" y1="4" y2="20"/></svg>',
+  palette: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>',
+  code: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
 };
 
 const CATEGORIES = [
-  { id: 'all', label: 'All Tools' },
+  { id: 'all', label: 'All Tools (12)' },
   { id: 'images', label: 'Images' },
   { id: 'pdf', label: 'PDF' },
   { id: 'dev', label: 'Developer' },
@@ -68,20 +70,20 @@ const TOOLS = [
     accepts: ['image'],
     keywords: ['compress', 'optimize', 'kb', 'photo', 'jpg', 'png', 'webp'],
     mount(el, payload) {
-      let currentFile = payload?.file || null;
+      let currentFile = payload && payload.file ? payload.file : null;
       let outBlob = null;
 
       el.innerHTML = `
         <label class="file-picker">
           <input type="file" accept="image/*" class="hidden" id="icFile" />
-          <strong style="color:var(--mint-text);">Choose an image</strong>
+          <strong>Click to choose an image</strong>
           <span id="icName" style="font-size:12px;color:var(--text-muted);">JPG, PNG, or WebP</span>
         </label>
         <div id="icControls" class="hidden">
           <div class="control-grid">
             <div class="panel">
-              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:8px;">
-                <span>Quality</span><span id="icQualVal" style="color:var(--mint-text);">75%</span>
+              <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:8px;">
+                <span>Quality</span><span id="icQualVal" class="mono">75%</span>
               </div>
               <input type="range" id="icQual" min="10" max="95" step="5" value="75" style="width:100%;accent-color:#10B981;" />
             </div>
@@ -94,11 +96,11 @@ const TOOLS = [
             </div>
           </div>
           <div class="result-banner">
-            <div id="icStats" style="font-size:13.5px;"></div>
+            <div id="icStats" style="font-size:13.5px;font-weight:600;"></div>
             <button class="btn btn-primary" id="icDownload">Download Image</button>
           </div>
           <div class="panel" style="text-align:center;">
-            <img id="icPreview" class="preview-img" alt="Preview" />
+            <img id="icPreview" class="preview-img" alt="Compressed preview" />
           </div>
         </div>
       `;
@@ -134,7 +136,7 @@ const TOOLS = [
             if (!blob) return;
             outBlob = blob;
             const saved = Math.round((1 - blob.size / currentFile.size) * 100);
-            stats.innerHTML = `${fmtBytes(currentFile.size)} → <strong>${fmtBytes(blob.size)}</strong> ${saved > 0 ? `<span style="background:var(--mint);color:#fff;padding:2px 8px;border-radius:99px;font-size:11px;margin-left:6px;">-${saved}%</span>` : ''}`;
+            stats.innerHTML = `${fmtBytes(currentFile.size)} → <strong>${fmtBytes(blob.size)}</strong> ${saved > 0 ? `<span class="kbd" style="margin-left:6px;">-${saved}%</span>` : ''}`;
             preview.src = URL.createObjectURL(blob);
           }, fmt.value, Number(qual.value) / 100);
           URL.revokeObjectURL(url);
@@ -142,7 +144,7 @@ const TOOLS = [
         img.src = url;
       }
 
-      fileInput.onchange = (e) => { currentFile = e.target.files[0]; process(); };
+      fileInput.onchange = (e) => { if (e.target.files[0]) { currentFile = e.target.files[0]; process(); } };
       qual.oninput = process;
       fmt.onchange = process;
       dlBtn.onclick = () => {
@@ -163,24 +165,24 @@ const TOOLS = [
     accepts: ['image'],
     keywords: ['convert', 'png', 'jpg', 'webp', 'format'],
     mount(el, payload) {
-      let currentFile = payload?.file || null;
+      let currentFile = payload && payload.file ? payload.file : null;
       let target = 'image/png';
       let outBlob = null;
 
       el.innerHTML = `
         <label class="file-picker">
           <input type="file" accept="image/*" class="hidden" id="convFile" />
-          <strong style="color:var(--mint-text);">Select an image to convert</strong>
+          <strong>Select an image to convert</strong>
           <span id="convName" style="font-size:12px;color:var(--text-muted);">PNG, JPG, WebP, GIF</span>
         </label>
         <div id="convBar" class="result-banner hidden">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:12.5px;font-weight:600;">Convert to:</span>
+            <span style="font-size:12.5px;font-weight:700;">Convert to:</span>
             <button class="btn btn-primary conv-fmt" data-fmt="image/png">PNG</button>
             <button class="btn btn-surface conv-fmt" data-fmt="image/jpeg">JPEG</button>
             <button class="btn btn-surface conv-fmt" data-fmt="image/webp">WEBP</button>
           </div>
-          <button class="btn btn-primary" id="convDl">Download</button>
+          <button class="btn btn-butter" id="convDl">Download</button>
         </div>
       `;
 
@@ -214,7 +216,7 @@ const TOOLS = [
         img.src = url;
       }
 
-      el.querySelector('#convFile').onchange = (e) => { currentFile = e.target.files[0]; convert(); };
+      el.querySelector('#convFile').onchange = (e) => { if (e.target.files[0]) { currentFile = e.target.files[0]; convert(); } };
       el.querySelectorAll('.conv-fmt').forEach((btn) => {
         btn.onclick = () => {
           target = btn.dataset.fmt;
@@ -242,13 +244,13 @@ const TOOLS = [
     accepts: ['pdf'],
     keywords: ['merge', 'combine', 'join', 'pdf'],
     mount(el, payload) {
-      let files = payload?.file ? [payload.file] : [];
+      let files = payload && payload.file ? [payload.file] : [];
 
       el.innerHTML = `
         <label class="file-picker">
           <input type="file" accept="application/pdf" multiple class="hidden" id="mpFiles" />
-          <strong style="color:var(--mint-text);">Add PDF files (2 or more)</strong>
-          <span style="font-size:12px;color:var(--text-muted);">Processed offline with pdf-lib</span>
+          <strong>Add PDF files (select 2 or more)</strong>
+          <span style="font-size:12px;color:var(--text-muted);">Processed locally using pdf-lib</span>
         </label>
         <div id="mpList" style="margin:16px 0;"></div>
         <div id="mpErr" class="error-box hidden"></div>
@@ -266,24 +268,28 @@ const TOOLS = [
           row.className = 'list-item';
           row.innerHTML = `
             <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${i + 1}. ${f.name}</span>
-            <div style="display:flex;gap:4px;flex-shrink:0;">
-              <button class="btn btn-subtle" style="padding:4px 8px;font-size:11px;" data-up="${i}">↑</button>
-              <button class="btn btn-subtle" style="padding:4px 8px;font-size:11px;" data-dn="${i}">↓</button>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button class="btn btn-surface" style="padding:4px 8px;font-size:11px;" data-up="${i}">↑</button>
+              <button class="btn btn-surface" style="padding:4px 8px;font-size:11px;" data-dn="${i}">↓</button>
               <button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" data-rm="${i}">✕</button>
             </div>
           `;
           listEl.appendChild(row);
         });
-        listEl.querySelectorAll('[data-up]').forEach((b) => b.onclick = () => {
-          const i = Number(b.dataset.up);
-          if (i > 0) { [files[i - 1], files[i]] = [files[i], files[i - 1]]; render(); }
+        listEl.querySelectorAll('[data-up]').forEach((b) => {
+          b.onclick = () => {
+            const i = Number(b.dataset.up);
+            if (i > 0) { [files[i - 1], files[i]] = [files[i], files[i - 1]]; render(); }
+          };
         });
-        listEl.querySelectorAll('[data-dn]').forEach((b) => b.onclick = () => {
-          const i = Number(b.dataset.dn);
-          if (i < files.length - 1) { [files[i + 1], files[i]] = [files[i], files[i + 1]]; render(); }
+        listEl.querySelectorAll('[data-dn]').forEach((b) => {
+          b.onclick = () => {
+            const i = Number(b.dataset.dn);
+            if (i < files.length - 1) { [files[i + 1], files[i]] = [files[i], files[i + 1]]; render(); }
+          };
         });
-        listEl.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => {
-          files.splice(Number(b.dataset.rm), 1); render();
+        listEl.querySelectorAll('[data-rm]').forEach((b) => {
+          b.onclick = () => { files.splice(Number(b.dataset.rm), 1); render(); };
         });
         runBtn.disabled = files.length < 2;
         runBtn.textContent = files.length >= 2 ? `Merge ${files.length} PDFs & Download` : 'Add at least 2 PDFs to merge';
@@ -310,7 +316,7 @@ const TOOLS = [
           const out = await merged.save();
           downloadBlob(new Blob([out], { type: 'application/pdf' }), 'mintkit-merged.pdf');
         } catch (err) {
-          errEl.textContent = err.message || 'Could not merge PDFs. Check if any file is password-protected.';
+          errEl.textContent = err.message || 'Could not merge PDFs. Make sure none are password-protected.';
           errEl.classList.remove('hidden');
         } finally {
           render();
@@ -330,13 +336,13 @@ const TOOLS = [
     accepts: ['image'],
     keywords: ['images', 'pdf', 'scan', 'photos', 'notes'],
     mount(el, payload) {
-      let files = payload?.file ? [payload.file] : [];
+      let files = payload && payload.file ? [payload.file] : [];
 
       el.innerHTML = `
         <label class="file-picker">
           <input type="file" accept="image/*" multiple class="hidden" id="i2pFiles" />
-          <strong style="color:var(--mint-text);">Add images (JPG, PNG, WebP)</strong>
-          <span style="font-size:12px;color:var(--text-muted);">Each image becomes a page in your PDF</span>
+          <strong>Add images (JPG, PNG, WebP)</strong>
+          <span style="font-size:12px;color:var(--text-muted);">Each image becomes a crisp PDF page</span>
         </label>
         <div id="i2pList" style="margin:16px 0;"></div>
         <button class="btn btn-primary" id="i2pRun" style="width:100%;padding:12px;" disabled>Create & Download PDF</button>
@@ -353,8 +359,8 @@ const TOOLS = [
           row.innerHTML = `<span>${i + 1}. ${f.name}</span><button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" data-rm="${i}">✕</button>`;
           listEl.appendChild(row);
         });
-        listEl.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => {
-          files.splice(Number(b.dataset.rm), 1); render();
+        listEl.querySelectorAll('[data-rm]').forEach((b) => {
+          b.onclick = () => { files.splice(Number(b.dataset.rm), 1); render(); };
         });
         runBtn.disabled = files.length === 0;
       }
@@ -364,11 +370,16 @@ const TOOLS = [
         const url = URL.createObjectURL(file);
         img.onload = () => {
           const c = document.createElement('canvas');
-          c.width = img.width; c.height = img.height;
+          c.width = img.width;
+          c.height = img.height;
           const ctx = c.getContext('2d');
-          ctx.fillStyle = '#FFF'; ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, c.width, c.height);
           ctx.drawImage(img, 0, 0);
-          c.toBlob(async (b) => { URL.revokeObjectURL(url); res(await b.arrayBuffer()); }, 'image/jpeg', 0.9);
+          c.toBlob(async (b) => {
+            URL.revokeObjectURL(url);
+            res(await b.arrayBuffer());
+          }, 'image/jpeg', 0.9);
         };
         img.onerror = rej;
         img.src = url;
@@ -413,13 +424,13 @@ const TOOLS = [
     accepts: ['pdf'],
     keywords: ['split', 'extract', 'pages', 'cut', 'pdf'],
     mount(el, payload) {
-      let currentFile = payload?.file || null;
+      let currentFile = payload && payload.file ? payload.file : null;
       let totalPages = 0;
 
       el.innerHTML = `
         <label class="file-picker">
           <input type="file" accept="application/pdf" class="hidden" id="spFile" />
-          <strong style="color:var(--mint-text);">Choose a PDF file</strong>
+          <strong>Choose a PDF file</strong>
           <span id="spInfo" style="font-size:12px;color:var(--text-muted);">Extract specific pages offline</span>
         </label>
         <div id="spControls" class="hidden" style="margin-top:16px;">
@@ -455,7 +466,7 @@ const TOOLS = [
         }
       }
 
-      el.querySelector('#spFile').onchange = (e) => e.target.files[0] && loadPdf(e.target.files[0]);
+      el.querySelector('#spFile').onchange = (e) => { if (e.target.files[0]) loadPdf(e.target.files[0]); };
 
       el.querySelector('#spRun').onclick = async () => {
         errEl.classList.add('hidden');
@@ -464,7 +475,9 @@ const TOOLS = [
           const t = part.trim();
           if (t.includes('-')) {
             const [a, b] = t.split('-').map((n) => parseInt(n, 10));
-            if (!isNaN(a) && !isNaN(b)) for (let i = Math.max(1, a); i <= Math.min(totalPages, b); i++) set.add(i - 1);
+            if (!isNaN(a) && !isNaN(b)) {
+              for (let i = Math.max(1, a); i <= Math.min(totalPages, b); i++) set.add(i - 1);
+            }
           } else {
             const n = parseInt(t, 10);
             if (!isNaN(n) && n >= 1 && n <= totalPages) set.add(n - 1);
@@ -499,20 +512,19 @@ const TOOLS = [
       el.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
           <button class="btn btn-primary" id="jfPretty">Beautify (2 spaces)</button>
-          <button class="btn btn-subtle" id="jfMin">Minify</button>
-          <button class="btn btn-surface" id="jfCopy" style="margin-left:auto;">Copy</button>
+          <button class="btn btn-surface" id="jfMin">Minify</button>
+          <button class="btn btn-butter" id="jfCopy" style="margin-left:auto;">Copy</button>
         </div>
         <div id="jfErr" class="error-box hidden mono"></div>
         <textarea id="jfArea" rows="12" class="textarea mono" spellcheck="false"></textarea>
       `;
       const area = el.querySelector('#jfArea');
       const err = el.querySelector('#jfErr');
-      area.value = payload?.text || '{
-  "app": "Mintkit",
-  "local": true,
-  "tools": 12
-}';
-      if (payload?.file) payload.file.text().then((t) => { area.value = t; });
+      const defaultJson = JSON.stringify({ app: 'Mintkit', theme: 'Neo-Brutalism', local: true, tools: 12 }, null, 2);
+      area.value = payload && payload.text ? payload.text : defaultJson;
+      if (payload && payload.file) {
+        payload.file.text().then((t) => { area.value = t; });
+      }
 
       function fmt(spaces) {
         try {
@@ -547,23 +559,23 @@ const TOOLS = [
           <div>
             <div class="field-group">
               <label class="field-label">URL, Text, or UPI Link</label>
-              <textarea id="qrText" rows="4" class="textarea" placeholder="https://mintkit.app"></textarea>
+              <textarea id="qrText" rows="4" class="textarea" placeholder="https://mintkit.vercel.app"></textarea>
             </div>
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
               <label class="field-label" style="margin:0;">QR Color:</label>
-              <input type="color" id="qrColor" value="#0F172A" style="width:36px;height:36px;border:none;border-radius:8px;cursor:pointer;" />
+              <input type="color" id="qrColor" value="#111827" style="width:40px;height:40px;border:2px solid var(--ink);border-radius:8px;cursor:pointer;" />
             </div>
             <button class="btn btn-primary" id="qrDl">Download PNG</button>
           </div>
           <div class="panel" style="display:flex;justify-content:center;padding:24px;">
-            <div style="background:#fff;padding:14px;border-radius:16px;" id="qrMount"></div>
+            <div style="background:#fff;padding:14px;border-radius:14px;border:2px solid #111827;box-shadow:3px 3px 0 #111827;" id="qrMount"></div>
           </div>
         </div>
       `;
       const input = el.querySelector('#qrText');
       const color = el.querySelector('#qrColor');
       const mount = el.querySelector('#qrMount');
-      input.value = payload?.text || 'https://mintkit.app';
+      input.value = payload && payload.text ? payload.text : 'https://mintkit.vercel.app';
 
       async function renderQr() {
         await loadScriptOnce(CDN.qrcode);
@@ -583,7 +595,7 @@ const TOOLS = [
       el.querySelector('#qrDl').onclick = () => {
         const canvas = mount.querySelector('canvas');
         const img = mount.querySelector('img');
-        const dataUrl = canvas ? canvas.toDataURL('image/png') : img?.src;
+        const dataUrl = canvas ? canvas.toDataURL('image/png') : (img ? img.src : null);
         if (!dataUrl) return;
         const a = document.createElement('a');
         a.href = dataUrl;
@@ -605,18 +617,18 @@ const TOOLS = [
     mount(el) {
       el.innerHTML = `
         <div class="list-item" style="padding:14px 16px;margin-bottom:16px;">
-          <code id="pwOut" class="mono" style="font-size:16px;font-weight:700;color:var(--mint-text);word-break:break-all;"></code>
-          <div style="display:flex;gap:6px;flex-shrink:0;">
+          <code id="pwOut" class="mono" style="font-size:16px;font-weight:700;word-break:break-all;"></code>
+          <div style="display:flex;gap:8px;flex-shrink:0;">
             <button class="btn btn-surface" id="pwNew">New</button>
             <button class="btn btn-primary" id="pwCopy">Copy</button>
           </div>
         </div>
         <div class="panel">
-          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:8px;">
-            <span>Length</span><span id="pwLenVal" style="color:var(--mint-text);">16 chars</span>
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:8px;">
+            <span>Length</span><span id="pwLenVal" class="mono">16 chars</span>
           </div>
           <input type="range" id="pwLen" min="8" max="48" value="16" style="width:100%;accent-color:#10B981;margin-bottom:14px;" />
-          <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:600;">
             <label><input type="checkbox" id="pwUpper" checked /> Uppercase (A-Z)</label>
             <label><input type="checkbox" id="pwNum" checked /> Numbers (0-9)</label>
             <label><input type="checkbox" id="pwSym" checked /> Symbols (!@#$)</label>
@@ -641,7 +653,7 @@ const TOOLS = [
         out.textContent = Array.from(arr, (n) => chars[n % chars.length]).join('');
       }
 
-      [len, up, num, sym].forEach((i) => i.oninput = gen);
+      [len, up, num, sym].forEach((i) => { i.oninput = gen; });
       el.querySelector('#pwNew').onclick = gen;
       el.querySelector('#pwCopy').onclick = async (e) => {
         await navigator.clipboard.writeText(out.textContent);
@@ -661,8 +673,9 @@ const TOOLS = [
     accepts: ['zip', '*'],
     keywords: ['zip', 'archive', 'extract', 'unzip', 'bundle'],
     mount(el, payload) {
-      let mode = payload?.file?.name?.toLowerCase().endsWith('.zip') ? 'extract' : 'create';
-      let files = mode === 'create' && payload?.file ? [payload.file] : [];
+      const incomingFile = payload && payload.file ? payload.file : null;
+      let mode = incomingFile && incomingFile.name.toLowerCase().endsWith('.zip') ? 'extract' : 'create';
+      let files = mode === 'create' && incomingFile ? [incomingFile] : [];
 
       el.innerHTML = `
         <div style="display:flex;gap:8px;margin-bottom:16px;">
@@ -672,7 +685,7 @@ const TOOLS = [
         <div id="zipCreatePane">
           <label class="file-picker">
             <input type="file" multiple class="hidden" id="zipAddFiles" />
-            <strong style="color:var(--mint-text);">Add files to bundle into a ZIP</strong>
+            <strong>Add files to bundle into a ZIP</strong>
             <span style="font-size:12px;color:var(--text-muted);">Any file type supported</span>
           </label>
           <div id="zipFileList" style="margin:14px 0;"></div>
@@ -681,7 +694,7 @@ const TOOLS = [
         <div id="zipExtractPane" class="hidden">
           <label class="file-picker">
             <input type="file" accept=".zip,application/zip" class="hidden" id="zipOpenFile" />
-            <strong style="color:var(--mint-text);">Choose a .ZIP archive to inspect</strong>
+            <strong>Choose a .ZIP archive to inspect</strong>
             <span style="font-size:12px;color:var(--text-muted);">Extract individual files locally</span>
           </label>
           <div id="zipEntries" style="margin-top:14px;max-height:280px;overflow-y:auto;"></div>
@@ -698,8 +711,8 @@ const TOOLS = [
 
       function setMode(m) {
         mode = m;
-        tabC.className = m === 'create' ? 'btn btn-primary' : 'btn btn-subtle';
-        tabE.className = m === 'extract' ? 'btn btn-primary' : 'btn btn-subtle';
+        tabC.className = m === 'create' ? 'btn btn-primary' : 'btn btn-surface';
+        tabE.className = m === 'extract' ? 'btn btn-primary' : 'btn btn-surface';
         paneC.classList.toggle('hidden', m !== 'create');
         paneE.classList.toggle('hidden', m !== 'extract');
       }
@@ -712,8 +725,8 @@ const TOOLS = [
           r.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${f.name} (${fmtBytes(f.size)})</span><button class="btn btn-danger" style="padding:4px 8px;font-size:11px;" data-rm="${i}">✕</button>`;
           listEl.appendChild(r);
         });
-        listEl.querySelectorAll('[data-rm]').forEach((b) => b.onclick = () => {
-          files.splice(Number(b.dataset.rm), 1); renderFiles();
+        listEl.querySelectorAll('[data-rm]').forEach((b) => {
+          b.onclick = () => { files.splice(Number(b.dataset.rm), 1); renderFiles(); };
         });
         buildBtn.disabled = files.length === 0;
       }
@@ -748,11 +761,11 @@ const TOOLS = [
         files.forEach((f) => zip.file(f.name, f));
         downloadBlob(await zip.generateAsync({ type: 'blob' }), 'mintkit-archive.zip');
       };
-      el.querySelector('#zipOpenFile').onchange = (e) => e.target.files[0] && inspectZip(e.target.files[0]);
+      el.querySelector('#zipOpenFile').onchange = (e) => { if (e.target.files[0]) inspectZip(e.target.files[0]); };
 
       setMode(mode);
       renderFiles();
-      if (mode === 'extract' && payload?.file) inspectZip(payload.file);
+      if (mode === 'extract' && incomingFile) inspectZip(incomingFile);
     },
   },
 
@@ -768,24 +781,24 @@ const TOOLS = [
       el.innerHTML = `
         <div class="stats-grid">
           <div class="stat-box"><div class="stat-val" id="tcW">0</div><div class="stat-lbl">Words</div></div>
-          <div class="stat-box"><div class="stat-val" id="tcC">0</div><div class="stat-lbl">Characters</div></div>
+          <div class="stat-box"><div class="stat-val" id="tcC">0</div><div class="stat-lbl">Chars</div></div>
           <div class="stat-box"><div class="stat-val" id="tcL">0</div><div class="stat-lbl">Lines</div></div>
           <div class="stat-box"><div class="stat-val" id="tcR">0 min</div><div class="stat-lbl">Read Time</div></div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
-          <button class="btn btn-subtle" data-act="trim">Trim Spaces</button>
-          <button class="btn btn-subtle" data-act="empty">Remove Empty Lines</button>
-          <button class="btn btn-subtle" data-act="dedupe">Dedupe Lines</button>
-          <button class="btn btn-subtle" data-act="sort">Sort A–Z</button>
-          <button class="btn btn-subtle" data-act="upper">UPPER</button>
-          <button class="btn btn-subtle" data-act="lower">lower</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button class="btn btn-surface" data-act="trim">Trim Spaces</button>
+          <button class="btn btn-surface" data-act="empty">Remove Empty</button>
+          <button class="btn btn-surface" data-act="dedupe">Dedupe Lines</button>
+          <button class="btn btn-surface" data-act="sort">Sort A–Z</button>
+          <button class="btn btn-surface" data-act="upper">UPPER</button>
+          <button class="btn btn-surface" data-act="lower">lower</button>
           <button class="btn btn-primary" id="tcCopy" style="margin-left:auto;">Copy</button>
         </div>
         <textarea id="tcArea" rows="10" class="textarea" placeholder="Paste or type your text here..."></textarea>
       `;
       const area = el.querySelector('#tcArea');
-      if (payload?.text) area.value = payload.text;
-      if (payload?.file) payload.file.text().then((t) => { area.value = t; update(); });
+      if (payload && payload.text) area.value = payload.text;
+      if (payload && payload.file) payload.file.text().then((t) => { area.value = t; update(); });
 
       function update() {
         const t = area.value;
@@ -832,23 +845,23 @@ const TOOLS = [
           <div class="panel" style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <div class="field-label" style="margin:0;">Text Color</div>
-              <div id="csFgHex" class="mono" style="font-weight:700;">#0F172A</div>
+              <div id="csFgHex" class="mono" style="font-weight:700;">#111827</div>
             </div>
-            <input type="color" id="csFg" value="#0F172A" style="width:44px;height:44px;border:none;border-radius:10px;cursor:pointer;" />
+            <input type="color" id="csFg" value="#111827" style="width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;cursor:pointer;" />
           </div>
           <div class="panel" style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <div class="field-label" style="margin:0;">Background</div>
-              <div id="csBgHex" class="mono" style="font-weight:700;">#ECFDF5</div>
+              <div id="csBgHex" class="mono" style="font-weight:700;">#D1FAE5</div>
             </div>
-            <input type="color" id="csBg" value="#ECFDF5" style="width:44px;height:44px;border:none;border-radius:10px;cursor:pointer;" />
+            <input type="color" id="csBg" value="#D1FAE5" style="width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;cursor:pointer;" />
           </div>
         </div>
-        <div id="csPreview" style="padding:24px;border-radius:16px;border:1px solid var(--border);margin-bottom:14px;">
-          <div style="font-size:20px;font-weight:700;">Mintkit Daylight Contrast Preview</div>
-          <div style="font-size:13.5px;margin-top:4px;opacity:0.9;">Clean, high-contrast typography stays effortless to read indoors and under sunlight.</div>
+        <div id="csPreview" style="padding:24px;border-radius:14px;border:2px solid var(--ink);box-shadow:var(--shadow-sm);margin-bottom:14px;">
+          <div style="font-family:var(--font-display);font-size:21px;font-weight:700;">Mintkit Contrast Preview</div>
+          <div style="font-size:13.5px;margin-top:4px;">High-contrast typography stays crisp and readable indoors and in daylight.</div>
         </div>
-        <div id="csBadges" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"></div>
+        <div id="csBadges" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"></div>
       `;
       const fg = el.querySelector('#csFg');
       const bg = el.querySelector('#csBg');
@@ -877,8 +890,8 @@ const TOOLS = [
         const ratio = ((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)).toFixed(2);
         badges.innerHTML = `
           <span class="panel mono" style="padding:7px 12px;font-weight:700;">Ratio ${ratio}:1</span>
-          <span class="btn" style="cursor:default;background:${ratio >= 4.5 ? 'var(--mint-soft)' : 'var(--danger-soft)'};color:${ratio >= 4.5 ? 'var(--mint-text)' : 'var(--danger)'};">WCAG AA ${ratio >= 4.5 ? 'PASS' : 'FAIL'}</span>
-          <span class="btn" style="cursor:default;background:${ratio >= 7 ? 'var(--mint-soft)' : 'var(--amber-soft)'};color:${ratio >= 7 ? 'var(--mint-text)' : 'var(--amber)'};">WCAG AAA ${ratio >= 7 ? 'PASS' : 'FAIL'}</span>
+          <span class="btn" style="cursor:default;background:${ratio >= 4.5 ? 'var(--mint)' : 'var(--danger-soft)'};color:#111827;">WCAG AA ${ratio >= 4.5 ? 'PASS' : 'FAIL'}</span>
+          <span class="btn" style="cursor:default;background:${ratio >= 7 ? 'var(--mint)' : 'var(--butter)'};color:#111827;">WCAG AAA ${ratio >= 7 ? 'PASS' : 'FAIL'}</span>
         `;
       }
       fg.oninput = update;
@@ -904,7 +917,7 @@ const TOOLS = [
         <div class="field-group">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
             <label class="field-label" style="margin:0;">Base64 Output</label>
-            <button class="btn btn-subtle" id="b64Copy" style="padding:5px 10px;font-size:11.5px;">Copy Base64</button>
+            <button class="btn btn-butter" id="b64Copy" style="padding:5px 10px;font-size:11.5px;">Copy Base64</button>
           </div>
           <textarea id="b64Enc" rows="5" class="textarea mono">SGVsbG8gTWludGtpdCE=</textarea>
         </div>
@@ -914,14 +927,14 @@ const TOOLS = [
       const enc = el.querySelector('#b64Enc');
       const err = el.querySelector('#b64Err');
 
-      if (payload?.file) {
+      if (payload && payload.file) {
         const r = new FileReader();
         r.onload = () => {
           plain.value = `Loaded file: ${payload.file.name} (${fmtBytes(payload.file.size)})`;
           enc.value = String(r.result || '');
         };
         r.readAsDataURL(payload.file);
-      } else if (payload?.text) {
+      } else if (payload && payload.text) {
         plain.value = payload.text;
         enc.value = btoa(unescape(encodeURIComponent(payload.text)));
       }
