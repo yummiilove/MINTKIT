@@ -1,11 +1,11 @@
-/* Mintkit Main App Controller */
+/* Mintkit v3 Main App Controller — Organized Categorized Sections */
 
 const UPI_ID = 'rudsigeamer-1@okicici';
 const UPI_URI = `upi://pay?pa=${UPI_ID}&pn=Mintkit&cu=INR`;
 
 const state = {
   theme: localStorage.getItem('mintkit_theme') || 'light',
-  pinned: JSON.parse(localStorage.getItem('mintkit_pinned') || '["image-compressor","merge-pdf","json-formatter","qr-generator"]'),
+  pinned: JSON.parse(localStorage.getItem('mintkit_pinned') || '["image-compressor","exam-photo-resizer","merge-pdf","pdf-signer","json-formatter","ocr-tool"]'),
   category: 'all',
   activeToolId: null,
   droppedPayload: null,
@@ -15,7 +15,6 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
-/* Theme */
 function applyTheme() {
   const isDark = state.theme === 'dark';
   document.documentElement.classList.toggle('dark', isDark);
@@ -27,7 +26,6 @@ function applyTheme() {
   localStorage.setItem('mintkit_theme', state.theme);
 }
 
-/* Pins */
 function togglePin(id) {
   if (state.pinned.includes(id)) {
     state.pinned = state.pinned.filter((x) => x !== id);
@@ -39,14 +37,15 @@ function togglePin(id) {
   if (state.activeToolId === id) updateWorkspacePinBtn();
 }
 
-/* Dashboard Render */
 function renderCategories() {
   const bar = $('categoryBar');
   bar.innerHTML = '';
-  CATEGORIES.forEach((c) => {
+  const allTools = window.MINTKIT_TOOLS;
+  MINTKIT_CATEGORIES.forEach((c) => {
+    const count = c.id === 'all' ? allTools.length : allTools.filter((t) => t.category === c.id).length;
     const btn = document.createElement('button');
     btn.className = 'cat-pill' + (state.category === c.id ? ' active' : '');
-    btn.textContent = c.label;
+    btn.textContent = `${c.label} (${count})`;
     btn.setAttribute('role', 'tab');
     btn.setAttribute('aria-selected', state.category === c.id ? 'true' : 'false');
     btn.onclick = () => {
@@ -60,7 +59,7 @@ function renderCategories() {
 function renderPinned() {
   const sec = $('pinnedSection');
   const strip = $('pinnedStrip');
-  const pinnedTools = TOOLS.filter((t) => state.pinned.includes(t.id));
+  const pinnedTools = window.MINTKIT_TOOLS.filter((t) => state.pinned.includes(t.id));
   if (!pinnedTools.length) {
     sec.classList.add('hidden');
     return;
@@ -72,7 +71,7 @@ function renderPinned() {
     btn.className = 'pinned-chip';
     btn.innerHTML = `
       <span class="tool-badge cat-${tool.category}" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
-        ${TOOL_ICONS[tool.icon]}
+        ${TOOL_ICONS[tool.icon] || TOOL_ICONS.code}
       </span>
       <span>${tool.name}</span>
     `;
@@ -81,44 +80,71 @@ function renderPinned() {
   });
 }
 
-function renderGrid() {
-  const grid = $('toolGrid');
-  grid.innerHTML = '';
-  const list = state.category === 'all' ? TOOLS : TOOLS.filter((t) => t.category === state.category);
-  list.forEach((tool) => {
-    const isPinned = state.pinned.includes(tool.id);
-    const card = document.createElement('div');
-    card.className = 'tool-card';
-    card.setAttribute('tabindex', '0');
-    card.innerHTML = `
-      <div class="tool-card-top">
-        <div class="tool-badge cat-${tool.category}">${TOOL_ICONS[tool.icon]}</div>
-        <button class="pin-btn ${isPinned ? 'pinned' : ''}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${tool.name}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </button>
-      </div>
-      <div>
-        <h3>${tool.name}</h3>
-        <p>${tool.desc}</p>
+function createToolCard(tool) {
+  const isPinned = state.pinned.includes(tool.id);
+  const card = document.createElement('div');
+  card.className = 'tool-card';
+  card.setAttribute('tabindex', '0');
+  card.innerHTML = `
+    <div class="tool-card-top">
+      <div class="tool-badge cat-${tool.category}">${TOOL_ICONS[tool.icon] || TOOL_ICONS.code}</div>
+      <button class="pin-btn ${isPinned ? 'pinned' : ''}" aria-label="${isPinned ? 'Unpin' : 'Pin'} ${tool.name}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="${isPinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </button>
+    </div>
+    <div>
+      <h3>${tool.name}</h3>
+      <p>${tool.desc}</p>
+    </div>
+  `;
+  card.querySelector('.pin-btn').onclick = (e) => {
+    e.stopPropagation();
+    togglePin(tool.id);
+  };
+  card.onclick = () => openTool(tool.id);
+  card.onkeydown = (e) => { if (e.key === 'Enter') openTool(tool.id); };
+  return card;
+}
+
+function renderToolsOrganized() {
+  const container = $('toolsContainer');
+  container.innerHTML = '';
+  const catsToShow = state.category === 'all'
+    ? MINTKIT_CATEGORIES.filter((c) => c.id !== 'all')
+    : MINTKIT_CATEGORIES.filter((c) => c.id === state.category);
+
+  catsToShow.forEach((cat) => {
+    const tools = window.MINTKIT_TOOLS.filter((t) => t.category === cat.id);
+    if (!tools.length) return;
+
+    const section = document.createElement('section');
+    section.className = 'cat-section';
+    section.innerHTML = `
+      <div class="cat-section-head">
+        <div class="cat-section-left">
+          <span class="cat-section-tag cat-${cat.id}">${TOOL_ICONS[cat.icon] || TOOL_ICONS.code}</span>
+          <div>
+            <h2 class="cat-section-title">${cat.label}</h2>
+            <p class="cat-section-sub">${cat.subtitle}</p>
+          </div>
+        </div>
+        <span class="cat-count-pill">${tools.length} tools</span>
       </div>
     `;
-    card.querySelector('.pin-btn').onclick = (e) => {
-      e.stopPropagation();
-      togglePin(tool.id);
-    };
-    card.onclick = () => openTool(tool.id);
-    card.onkeydown = (e) => { if (e.key === 'Enter') openTool(tool.id); };
-    grid.appendChild(card);
+    const grid = document.createElement('div');
+    grid.className = 'bento-grid';
+    tools.forEach((tool) => grid.appendChild(createToolCard(tool)));
+    section.appendChild(grid);
+    container.appendChild(section);
   });
 }
 
 function renderDashboard() {
   renderCategories();
   renderPinned();
-  renderGrid();
+  renderToolsOrganized();
 }
 
-/* Tool Navigation */
 function updateWorkspacePinBtn() {
   const btn = $('workspacePinBtn');
   const pinned = state.pinned.includes(state.activeToolId);
@@ -126,7 +152,7 @@ function updateWorkspacePinBtn() {
 }
 
 function openTool(id, payload = null) {
-  const tool = TOOLS.find((t) => t.id === id);
+  const tool = window.MINTKIT_TOOLS.find((t) => t.id === id);
   if (!tool) return;
   state.activeToolId = id;
   $('dashboardView').classList.add('hidden');
@@ -144,12 +170,12 @@ function openTool(id, payload = null) {
 
 function goHome() {
   state.activeToolId = null;
-  document.title = 'Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)';
+  document.title = 'Mintkit — 52 Free Local-First Image, PDF, Dev & File Tools (No Upload PWA)';
   $('workspaceView').classList.add('hidden');
   $('dashboardView').classList.remove('hidden');
 }
 
-/* Universal Drop & Paste Handler */
+/* Universal Drop & Paste */
 function showDetectedPayload(payload, label, meta, matchedTools) {
   state.droppedPayload = payload;
   $('universalDropZone').classList.add('has-item');
@@ -186,12 +212,7 @@ function handleIncomingFile(file) {
   if (!file) return;
   const cat = detectFileCategory(file).toUpperCase();
   const matched = matchToolsForFile(file);
-  showDetectedPayload(
-    { file },
-    file.name,
-    `${fmtBytes(file.size)} · Detected: ${cat}`,
-    matched
-  );
+  showDetectedPayload({ file }, file.name, `${fmtBytes(file.size)} · Detected: ${cat}`, matched);
 }
 
 function handleIncomingText(text) {
@@ -199,20 +220,20 @@ function handleIncomingText(text) {
   const trimmed = text.trim();
   const preview = trimmed.length > 56 ? trimmed.slice(0, 56) + '…' : trimmed;
   const matched = matchToolsForText(trimmed);
-  showDetectedPayload(
-    { text: trimmed },
-    `Pasted Text: "${preview}"`,
-    `${trimmed.length} chars · Auto-detected`,
-    matched
-  );
+  showDetectedPayload({ text: trimmed }, `Pasted Text: "${preview}"`, `${trimmed.length} chars · Auto-detected`, matched);
 }
 
 /* Search Modal */
 function renderSearch(query = '') {
   const q = query.trim().toLowerCase();
+  const all = window.MINTKIT_TOOLS;
   const list = q
-    ? TOOLS.filter((t) => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.keywords.some((k) => k.includes(q)))
-    : TOOLS;
+    ? all.filter((t) =>
+        t.name.toLowerCase().includes(q) ||
+        t.desc.toLowerCase().includes(q) ||
+        (t.keywords || []).some((k) => k.includes(q))
+      )
+    : all;
   const container = $('searchResults');
   container.innerHTML = '';
   if (!list.length) {
@@ -227,7 +248,7 @@ function renderSearch(query = '') {
         <div style="font-family:var(--font-display);font-size:14.5px;font-weight:700;color:var(--text);">${tool.name}</div>
         <div style="font-size:12px;color:var(--text-muted);">${tool.desc}</div>
       </div>
-      <span style="font-weight:700;">→</span>
+      <span class="kbd" style="flex-shrink:0;">${tool.category}</span>
     `;
     btn.onclick = () => {
       closeModal('searchModal');
@@ -237,7 +258,6 @@ function renderSearch(query = '') {
   });
 }
 
-/* Modals */
 function openModal(id) {
   $(id).classList.remove('hidden');
   if (id === 'searchModal') {
@@ -247,9 +267,7 @@ function openModal(id) {
   }
 }
 
-function closeModal(id) {
-  $(id).classList.add('hidden');
-}
+function closeModal(id) { $(id).classList.add('hidden'); }
 
 function openInfoModal(type) {
   const titleEl = $('infoModalTitle');
@@ -262,10 +280,10 @@ function openInfoModal(type) {
     bodyEl.innerHTML = `
       <p><strong>Your files never leave your device. Period.</strong></p>
       <ul>
-        <li><strong>100% Client-Side Processing:</strong> Every image, PDF, ZIP, JSON, and text operation runs directly inside your browser.</li>
-        <li><strong>Zero Cloud Uploads:</strong> Mintkit has no backend file server. Nothing you drop, paste, or create is sent over the internet.</li>
-        <li><strong>No Accounts or Tracking:</strong> No login walls, no ads, and no third-party analytics tracking your activity.</li>
-        <li><strong>Local Preferences Only:</strong> Only your pinned favorite tools and theme choice are saved in browser <code class="mono">localStorage</code>.</li>
+        <li><strong>100% Client-Side Processing:</strong> All 52 tools run directly inside your browser using JavaScript, Canvas, Web Crypto, and WebAssembly.</li>
+        <li><strong>Zero Cloud Uploads:</strong> Mintkit has no backend file server. Nothing you drop, paste, scan, or encrypt is transmitted over the internet.</li>
+        <li><strong>No Accounts or Tracking:</strong> No login walls, no ad networks, and no analytics trackers.</li>
+        <li><strong>Local Preferences Only:</strong> Only pinned favorites, scratchpad tabs, and theme choice are stored locally in browser <code class="mono">localStorage</code>.</li>
       </ul>
     `;
   } else if (type === 'terms') {
@@ -273,14 +291,14 @@ function openInfoModal(type) {
     bodyEl.innerHTML = `
       <p>Mintkit is provided free of charge on an <strong>"as-is"</strong> basis without warranties of any kind.</p>
       <ul>
-        <li><strong>Keep Original Backups:</strong> Always keep a copy of important documents or photos before modifying or compressing them.</li>
+        <li><strong>Keep Original Backups:</strong> Always keep a copy of important documents, photos, or keys before modifying or encrypting them.</li>
         <li><strong>Voluntary Tips:</strong> Any UPI contribution sent to <code class="mono">${UPI_ID}</code> is a voluntary, non-refundable tip to support independent development, not payment for a commercial subscription.</li>
       </ul>
     `;
   } else if (type === 'contact') {
     titleEl.textContent = 'Contact & Tool Requests';
     bodyEl.innerHTML = `
-      <p>Found a bug, have feedback, or want a new local tool added to Mintkit? Email directly:</p>
+      <p>Found a bug, have feedback, or want another local tool added to Mintkit? Email directly:</p>
       <div class="panel" style="margin-bottom:14px;">
         <div style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--text-muted);">Direct Email</div>
         <a href="mailto:rudsigeamer@gmail.com" style="font-size:15px;font-weight:700;color:var(--text);text-decoration:underline;">rudsigeamer@gmail.com</a>
@@ -296,7 +314,7 @@ function openInfoModal(type) {
     bodyEl.innerHTML = `
       <div class="panel" style="margin-bottom:16px;">
         <strong>${online ? '● Online · Offline Ready' : '● Offline Mode Active'}</strong>
-        <div style="font-size:12px;margin-top:4px;">Core tools work locally even without internet once cached.</div>
+        <div style="font-size:12px;margin-top:4px;">52 modular tools installed locally. Heavy engines cache automatically after first use.</div>
       </div>
       <button class="btn btn-danger" id="resetLocalBtn" style="width:100%;padding:11px;">
         Reset Pinned Favorites & Local Preferences
@@ -321,13 +339,12 @@ function openInfoModal(type) {
         <li>Tap the <strong>Share</strong> button (or browser menu <strong>⋮</strong>).</li>
         <li>Choose <strong>Add to Home Screen</strong> or <strong>Install App</strong>.</li>
       </ol>
-      <p style="font-size:12px;">Tip: One-tap native install activates automatically when hosted over HTTPS (Vercel, Netlify, or GitHub Pages).</p>
+      <p style="font-size:12px;">One-tap native install activates automatically over HTTPS on mintkitt.vercel.app.</p>
     `;
   }
   openModal('infoModal');
 }
 
-/* Event Wiring */
 function init() {
   applyTheme();
   renderDashboard();
@@ -352,52 +369,122 @@ function init() {
   document.querySelectorAll('[data-info]').forEach((btn) => {
     btn.onclick = () => openInfoModal(btn.dataset.info);
   });
-
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.onclick = () => closeModal(btn.dataset.closeModal);
   });
-
   document.querySelectorAll('.modal-backdrop').forEach((bg) => {
-    bg.onclick = (e) => {
-      if (e.target === bg) bg.classList.add('hidden');
-    };
+    bg.onclick = (e) => { if (e.target === bg) bg.classList.add('hidden'); };
   });
 
-  /* Support Modal: Copy UPI & Show Branded Mintkit QR */
   $('copyUpiBtn').onclick = async () => {
     await navigator.clipboard.writeText(UPI_ID);
     $('copyUpiBtn').textContent = 'Copied!';
     setTimeout(() => { $('copyUpiBtn').textContent = 'Copy'; }, 1800);
   };
 
+  function getSelectedAmount() {
+    const raw = ($('customAmountInput') && $('customAmountInput').value || '').trim();
+    const num = Number(raw);
+    return raw !== '' && !isNaN(num) && num > 0 ? Math.round(num * 100) / 100 : null;
+  }
+
+  function buildUpiUri(amt) {
+    const base = `upi://pay?pa=${UPI_ID}&pn=Mintkit&cu=INR&tn=${encodeURIComponent('Buy me a chai')}`;
+    return amt ? `${base}&am=${amt}` : base;
+  }
+
+  async function renderSupportQR() {
+    const box = $('qrCardContainer');
+    if (box.classList.contains('hidden')) return;
+    const amt = getSelectedAmount();
+    const uri = buildUpiUri(amt);
+    await loadScriptOnce(CDN.qrcode);
+    $('upiQrMount').innerHTML = '';
+    new QRCode($('upiQrMount'), {
+      text: uri,
+      width: 210,
+      height: 210,
+      colorDark: '#111827',
+      colorLight: '#FFFFFF',
+      correctLevel: QRCode.CorrectLevel.H,
+    });
+    const badge = $('qrAmountBadge');
+    if (badge) badge.textContent = amt ? `Amount: ₹${amt}` : 'Any Amount';
+    state.qrRendered = true;
+  }
+
+  function syncSupportPaymentUI() {
+    const amt = getSelectedAmount();
+    const link = $('payUpiLink');
+    if (link) {
+      link.href = buildUpiUri(amt);
+      link.textContent = amt ? `Pay ₹${amt} via UPI` : 'Pay via UPI App';
+    }
+    const badge = $('qrAmountBadge');
+    if (badge) badge.textContent = amt ? `Amount: ₹${amt}` : 'Any Amount';
+    if (!$('qrCardContainer').classList.contains('hidden')) {
+      renderSupportQR();
+    }
+  }
+
+  document.querySelectorAll('#amountPresets .amt-pill').forEach((pill) => {
+    pill.onclick = () => {
+      document.querySelectorAll('#amountPresets .amt-pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      $('customAmountInput').value = pill.dataset.amt;
+      syncSupportPaymentUI();
+    };
+  });
+
+  if ($('customAmountInput')) {
+    $('customAmountInput').oninput = () => {
+      const val = $('customAmountInput').value.trim();
+      document.querySelectorAll('#amountPresets .amt-pill').forEach((p) => {
+        p.classList.toggle('active', p.dataset.amt === val);
+      });
+      syncSupportPaymentUI();
+    };
+  }
+
+  syncSupportPaymentUI();
+
   $('toggleQrBtn').onclick = async () => {
     const box = $('qrCardContainer');
     const isHidden = box.classList.contains('hidden');
     box.classList.toggle('hidden');
     $('toggleQrBtn').textContent = isHidden ? 'Hide QR Code' : 'Show QR Code';
-
-    if (isHidden && !state.qrRendered) {
-      await loadScriptOnce(CDN.qrcode);
-      $('upiQrMount').innerHTML = '';
-      new QRCode($('upiQrMount'), {
-        text: UPI_URI,
-        width: 210,
-        height: 210,
-        colorDark: '#111827',
-        colorLight: '#FFFFFF',
-        correctLevel: QRCode.CorrectLevel.H,
-      });
-      state.qrRendered = true;
+    if (isHidden) {
+      await renderSupportQR();
     }
   };
 
-  /* Universal Drop Zone */
+  /* Custom Floating "Buy Me a Chai" Pop-Up Banner */
+  const chaiPopup = $('chaiPopup');
+  const dismissChaiPopup = () => {
+    if (chaiPopup) chaiPopup.classList.add('hidden');
+    sessionStorage.setItem('mintkit_chai_dismissed', '1');
+  };
+  if ($('closeChaiPopup')) $('closeChaiPopup').onclick = dismissChaiPopup;
+  if ($('chaiPopupLater')) $('chaiPopupLater').onclick = dismissChaiPopup;
+  if ($('chaiPopupCta')) {
+    $('chaiPopupCta').onclick = () => {
+      dismissChaiPopup();
+      openModal('supportModal');
+    };
+  }
+  if (chaiPopup && !sessionStorage.getItem('mintkit_chai_dismissed')) {
+    setTimeout(() => {
+      const supportOpen = !$('supportModal').classList.contains('hidden');
+      const searchOpen = !$('searchModal').classList.contains('hidden');
+      if (!supportOpen && !searchOpen && !sessionStorage.getItem('mintkit_chai_dismissed')) {
+        chaiPopup.classList.remove('hidden');
+      }
+    }, 5000);
+  }
+
   const dropZone = $('universalDropZone');
   const fileInput = $('universalFileInput');
-
-  dropZone.onclick = () => {
-    if (!state.droppedPayload) fileInput.click();
-  };
+  dropZone.onclick = () => { if (!state.droppedPayload) fileInput.click(); };
   fileInput.onchange = (e) => {
     if (e.target.files[0]) handleIncomingFile(e.target.files[0]);
     e.target.value = '';
@@ -410,17 +497,12 @@ function init() {
     const file = e.dataTransfer.files && e.dataTransfer.files[0];
     if (file) handleIncomingFile(file);
   };
-  $('clearDropBtn').onclick = (e) => {
-    e.stopPropagation();
-    clearUniversalDrop();
-  };
+  $('clearDropBtn').onclick = (e) => { e.stopPropagation(); clearUniversalDrop(); };
 
-  /* Global Paste (Files OR Text) */
   window.addEventListener('paste', (e) => {
     if (state.activeToolId) return;
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
     const items = Array.from((e.clipboardData && e.clipboardData.items) || []);
     const fileItem = items.find((i) => i.kind === 'file');
     if (fileItem) {
@@ -431,7 +513,6 @@ function init() {
     if (text) handleIncomingText(text);
   });
 
-  /* Keyboard Shortcuts */
   window.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -444,20 +525,16 @@ function init() {
     }
   });
 
-  /* PWA Install Button */
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (isStandalone) $('installBtn').classList.add('hidden');
-
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     state.deferredInstallPrompt = e;
   });
-
   window.addEventListener('appinstalled', () => {
     $('installBtn').classList.add('hidden');
     state.deferredInstallPrompt = null;
   });
-
   $('installBtn').onclick = async () => {
     if (state.deferredInstallPrompt) {
       state.deferredInstallPrompt.prompt();
@@ -468,7 +545,6 @@ function init() {
     }
   };
 
-  /* Register Service Worker when served via HTTP/HTTPS */
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }

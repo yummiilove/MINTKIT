@@ -1,7 +1,7 @@
 {
-  "name": "Mintkit — Local-First Utility Studio",
+  "name": "Mintkit — 52 Local-First Browser Tools",
   "short_name": "Mintkit",
-  "description": "Fast, private, offline-ready PDF, Image, JSON, ZIP & Dev tools that run 100% locally in your browser.",
+  "description": "52 fast, private, offline-ready Image, PDF, Dev, File, Text & Media tools that run 100% locally in your browser.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -10,30 +10,13 @@
   "background_color": "#F6F4EE",
   "categories": ["utilities", "productivity", "developer"],
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "./icons/icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "share_target": {
     "action": "./index.html",
     "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
+    "params": { "title": "title", "text": "text", "url": "url" }
   }
 }

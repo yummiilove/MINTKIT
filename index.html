@@ -4,31 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-  <!-- Primary SEO Meta Tags -->
-  <title>Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)</title>
-  <meta name="title" content="Mintkit — Free Local-First PDF, Image, JSON & File Tools (No Upload PWA)" />
-  <meta name="description" content="Compress images, merge or split PDFs, convert PNG/WebP, format JSON, generate QR codes, and create ZIP archives 100% locally in your browser. Zero file uploads, zero ads, offline-ready PWA." />
-  <meta name="keywords" content="Mintkit, local PDF tools, offline image compressor, merge PDF no upload, JSON formatter, ZIP creator, QR code generator, privacy utility PWA, client side tools" />
+  <!-- Primary SEO -->
+  <title>Mintkit — 52 Free Local-First Image, PDF, Dev & File Tools (No Upload PWA)</title>
+  <meta name="title" content="Mintkit — 52 Free Local-First Image, PDF, Dev & File Tools (No Upload PWA)" />
+  <meta name="description" content="52 free browser tools for Images (HEIC, AVIF, WebP, Exam Photo Resizer), PDFs (Merge, Split, Sign, Compress), OCR, JSON, ZIP, Audio & Invoices. 100% local, zero uploads, works offline." />
+  <meta name="keywords" content="Mintkit, local PDF tools, offline image compressor, HEIC converter, exam photo resizer 20kb 50kb, PDF signer, local OCR, JSON formatter, ZIP creator, AES file encryption, free PWA tools" />
   <meta name="author" content="Mintkit Studio" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#34D399" />
   <link rel="canonical" href="https://mintkitt.vercel.app/" />
 
-  <!-- Open Graph / Social Preview -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mintkitt.vercel.app/" />
   <meta property="og:site_name" content="Mintkit" />
-  <meta property="og:title" content="Mintkit — Free Local-First Utility Studio PWA" />
-  <meta property="og:description" content="Drop or paste any PDF, Image, JSON, or ZIP. Processed 100% inside your browser—your files never leave your device." />
-  <meta property="og:image" content="./icons/og-image.png" />
+  <meta property="og:title" content="Mintkit — 52 Local-First Browser Tools (Zero Uploads)" />
+  <meta property="og:description" content="Drop or paste any PDF, Image, HEIC, JSON, CSV, or ZIP. 52 privacy-first tools running 100% inside your browser." />
+  <meta property="og:image" content="https://mintkitt.vercel.app/icons/og-image.png" />
 
-  <!-- Twitter Card -->
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Mintkit — Free Local-First Utility Studio PWA" />
-  <meta name="twitter:description" content="12+ fast, ad-free PDF, Image, Dev & File tools that run 100% locally in your browser. Works offline." />
-  <meta name="twitter:image" content="./icons/og-image.png" />
+  <meta name="twitter:title" content="Mintkit — 52 Local-First Utility Tools PWA" />
+  <meta name="twitter:description" content="Images, PDFs, OCR, Dev, Files, Audio & Everyday Tools—100% client-side, ad-free, and offline-ready." />
+  <meta name="twitter:image" content="https://mintkitt.vercel.app/icons/og-image.png" />
 
-  <!-- Favicons & PWA Manifest -->
+  <!-- Favicons & PWA -->
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
@@ -41,35 +41,21 @@
 
   <link rel="stylesheet" href="./styles.css" />
 
-  <!-- JSON-LD Structured Data for Google Search -->
+  <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Mintkit",
     "url": "https://mintkitt.vercel.app/",
-    "description": "Free, local-first utility PWA for compressing images, merging and splitting PDFs, formatting JSON, generating QR codes, and managing ZIP archives directly in the browser with zero uploads.",
+    "description": "52 free, local-first utility tools for Images, PDFs, Developer workflows, Files, Text, OCR, and Media—running 100% in your browser with zero file uploads.",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Any (Web, Android, iOS, Windows, macOS)",
-    "browserRequirements": "Requires JavaScript and modern HTML5 browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR"
-    },
-    "featureList": [
-      "Universal Drop & Paste Auto-Detector",
-      "Offline Image Compressor & Converter",
-      "Client-Side PDF Merge, Split & Images to PDF",
-      "JSON Formatter & Validator",
-      "ZIP Creator & Extractor",
-      "QR Code & Secure Password Generator"
-    ]
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
   }
   </script>
 </head>
 <body>
-  <!-- Header -->
   <header class="header">
     <div class="header-inner">
       <button class="brand-btn" id="brandHomeBtn" aria-label="Mintkit Home">
@@ -81,25 +67,25 @@
         </svg>
         <div>
           <span class="brand-name">Mintkit</span>
-          <span class="brand-tag">Local PWA</span>
+          <span class="brand-tag">52 Local Tools</span>
         </div>
       </button>
 
       <button class="search-trigger" id="desktopSearchBtn" aria-label="Search tools">
         <span class="search-trigger-left">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          Search tools...
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          Search 52 tools...
         </span>
         <span class="kbd">Ctrl K</span>
       </button>
 
       <nav class="header-actions" aria-label="Primary actions">
         <button class="icon-btn mobile-search-btn" id="mobileSearchBtn" aria-label="Search tools">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
 
-        <button class="btn btn-primary" id="installBtn" title="Install Mintkit PWA">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <button class="btn btn-primary" id="installBtn" title="Install Mintkit App">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span>Install</span>
         </button>
 
@@ -109,24 +95,22 @@
 
         <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode"></button>
 
-        <button class="icon-btn" id="settingsBtn" aria-label="App settings">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
         </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="container">
-    <!-- Dashboard View -->
     <div id="dashboardView">
       <section class="hero-wrap">
-        <div class="hero-badge">⚡ 100% BROWSER-LOCAL · ZERO UPLOADS</div>
+        <div class="hero-badge">⚡ 52 LOCAL TOOLS · ZERO UPLOADS · OFFLINE PWA</div>
         <h1 class="hero-title">
-          Everyday tools, <span class="hero-highlight">built to run locally.</span>
+          Everything you need, <span class="hero-highlight">running 100% locally.</span>
         </h1>
         <p class="hero-sub">
-          Compress images, merge or split PDFs, format JSON, generate QR codes, and unpack ZIPs right on your device—fast, ad-free, and offline-ready.
+          Images (HEIC, AVIF, WebP, Exam Photo Resizer), PDFs, Local OCR, Dev Utilities, File Encryption, Audio & Invoices—organized cleanly in one fast browser studio.
         </p>
       </section>
 
@@ -136,11 +120,11 @@
         <div id="dropEmptyState" class="drop-empty">
           <div class="drop-empty-left">
             <div class="drop-icon-wrap">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
             </div>
             <div>
               <h2 class="drop-title">Universal Drop — Drop, pick, or paste (Ctrl+V) anything</h2>
-              <p class="drop-desc">PDF, PNG/JPG/WebP, JSON, ZIP, or copied text. Auto-detects type and surfaces matching actions.</p>
+              <p class="drop-desc">PDF, PNG/JPG/WebP/HEIC/SVG, JSON, CSV, ZIP, Audio, Video, or text. Auto-detects type & shows matching tools.</p>
             </div>
           </div>
           <span class="local-pill">
@@ -169,20 +153,20 @@
         </div>
       </section>
 
-      <!-- Pinned Tools -->
+      <!-- Pinned Strip -->
       <section id="pinnedSection" class="hidden">
         <div class="section-label">★ Pinned Quick Access</div>
         <div class="pinned-strip" id="pinnedStrip"></div>
       </section>
 
-      <!-- Category Filter -->
+      <!-- Category Filter Tabs -->
       <div class="category-bar" id="categoryBar" role="tablist" aria-label="Tool categories"></div>
 
-      <!-- Bento Tool Grid -->
-      <section class="bento-grid" id="toolGrid" aria-label="Available tools"></section>
+      <!-- Categorized Sections / Grid Container -->
+      <div id="toolsContainer"></div>
     </div>
 
-    <!-- Tool Workspace View -->
+    <!-- Active Tool Workspace -->
     <article id="workspaceView" class="workspace hidden">
       <div class="workspace-head">
         <div class="workspace-title-group">
@@ -211,10 +195,9 @@
     </article>
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-inner">
-      <div><strong style="font-family:var(--font-display);color:var(--text);">Mintkit</strong> · 100% Local-First Utility PWA</div>
+      <div><strong style="font-family:var(--font-display);color:var(--text);">Mintkit</strong> · 52 Local-First Browser Tools <span class="dev-credit">Developed by Senpai RPS</span></div>
       <div class="footer-links">
         <button data-info="privacy">Privacy Policy</button>
         <button data-info="terms">Terms</button>
@@ -224,13 +207,13 @@
     </div>
   </footer>
 
-  <!-- Search Modal (Ctrl + K) -->
-  <div class="modal-backdrop align-top hidden" id="searchModal" role="dialog" aria-modal="true" aria-label="Search tools">
-    <div class="modal-card" style="max-width:520px;">
+  <!-- Search Modal -->
+  <div class="modal-backdrop align-top hidden" id="searchModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:540px;">
       <div class="search-input-bar">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="Search PDF, compress, JSON, QR, ZIP..." autocomplete="off" />
-        <button class="icon-btn" data-close-modal="searchModal" aria-label="Close search" style="width:32px;height:32px;">
+        <input type="text" id="searchInput" placeholder="Search HEIC, Exam Photo, Sign PDF, OCR, Cron, Audio..." autocomplete="off" />
+        <button class="icon-btn" data-close-modal="searchModal" aria-label="Close" style="width:32px;height:32px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -238,20 +221,36 @@
     </div>
   </div>
 
-  <!-- Support / Donation Modal -->
-  <div class="modal-backdrop hidden" id="supportModal" role="dialog" aria-modal="true" aria-label="Support Mintkit">
+  <!-- Support Modal -->
+  <div class="modal-backdrop hidden" id="supportModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">
           <span style="width:32px;height:32px;border-radius:9px;background:var(--mint);border:2px solid var(--ink);color:#111827;display:inline-flex;align-items:center;justify-content:center;">♥</span>
           Support Mintkit
         </div>
-        <button class="icon-btn" data-close-modal="supportModal" aria-label="Close support modal" style="width:34px;height:34px;">
+        <button class="icon-btn" data-close-modal="supportModal" aria-label="Close" style="width:34px;height:34px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
       <div class="modal-body">
-        <p>Mintkit is <strong>100% free, ad-free, and runs locally</strong> on your device with zero uploads. If it saved you time, you can buy me a chai or support development with any amount you like.</p>
+        <p>Mintkit is <strong>100% free, ad-free, and runs locally</strong> on your device with zero uploads. If it saved you time, you can <span class="chai-highlight">buy me a chai ☕</span> or support development with any amount you like.</p>
+
+        <!-- Dynamic Amount Picker -->
+        <div class="amount-box">
+          <div class="field-label" style="margin-bottom:8px;">Choose or Enter Amount (₹ INR)</div>
+          <div class="amount-presets" id="amountPresets">
+            <button type="button" class="amt-pill" data-amt="20">₹20 ☕</button>
+            <button type="button" class="amt-pill active" data-amt="50">₹50 🍵</button>
+            <button type="button" class="amt-pill" data-amt="100">₹100 🍔</button>
+            <button type="button" class="amt-pill" data-amt="200">₹200 🚀</button>
+            <button type="button" class="amt-pill" data-amt="">Any</button>
+          </div>
+          <div class="amt-input-row">
+            <span class="amt-currency">₹</span>
+            <input type="number" id="customAmountInput" class="input mono" min="1" max="100000" step="1" value="50" placeholder="Enter custom amount (or leave blank)" />
+          </div>
+        </div>
 
         <div class="list-item" style="margin-bottom:14px;">
           <div style="min-width:0;">
@@ -262,15 +261,10 @@
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <a href="upi://pay?pa=rudsigeamer-1@okicici&pn=Mintkit&cu=INR" class="btn btn-primary" style="padding:11px;">
-            Pay via UPI App
-          </a>
-          <button class="btn btn-surface" id="toggleQrBtn" style="padding:11px;">
-            Show QR Code
-          </button>
+          <a id="payUpiLink" href="upi://pay?pa=rudsigeamer-1@okicici&pn=Mintkit&am=50&cu=INR&tn=Buy%20me%20a%20chai" class="btn btn-primary" style="padding:11px;">Pay ₹50 via UPI</a>
+          <button class="btn btn-surface" id="toggleQrBtn" style="padding:11px;">Show QR Code</button>
         </div>
 
-        <!-- Expandable Branded Mintkit Neo-Brutalist QR Card -->
         <div id="qrCardContainer" class="qr-card-shell hidden">
           <div class="qr-card-brand">
             <svg width="36" height="36" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -293,6 +287,7 @@
                 </svg>
               </div>
             </div>
+            <div class="qr-amount-badge" id="qrAmountBadge">Amount: ₹50</div>
             <div class="qr-upi-label">UPI ID: rudsigeamer-1@okicici</div>
           </div>
 
@@ -306,12 +301,12 @@
     </div>
   </div>
 
-  <!-- Info / Legal / Settings Modal -->
+  <!-- Info Modal -->
   <div class="modal-backdrop hidden" id="infoModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title" id="infoModalTitle"></div>
-        <button class="icon-btn" data-close-modal="infoModal" aria-label="Close modal" style="width:34px;height:34px;">
+        <button class="icon-btn" data-close-modal="infoModal" aria-label="Close" style="width:34px;height:34px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -319,7 +314,35 @@
     </div>
   </div>
 
-  <script src="./tools.js"></script>
+
+  <!-- Custom Floating "Buy Me a Chai" Pop-Up Banner -->
+  <aside class="chai-popup hidden" id="chaiPopup" role="region" aria-label="Support Mintkit">
+    <div class="chai-popup-head">
+      <div class="chai-popup-title">
+        <span class="chai-popup-icon">☕</span>
+        <span>Enjoying Mintkit?</span>
+      </div>
+      <button class="icon-btn" id="closeChaiPopup" aria-label="Dismiss banner" style="width:28px;height:28px;border-radius:8px;box-shadow:none;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <p class="chai-popup-text">
+      Mintkit stays <strong>100% free &amp; ad-free</strong> thanks to users like you. If these tools saved you time, <span class="chai-highlight">buy me a chai ☕</span> to support Senpai RPS!
+    </p>
+    <div class="chai-popup-actions">
+      <button class="btn btn-primary" id="chaiPopupCta" style="flex:1;padding:8px 12px;font-size:12.5px;">Buy me a chai ☕</button>
+      <button class="btn btn-surface" id="chaiPopupLater" style="padding:8px 11px;font-size:12px;">Maybe later</button>
+    </div>
+  </aside>
+
+  <!-- Modular Category Tool Scripts (Zero npm, works on file:// & HTTPS) -->
+  <script src="./tools/core.js"></script>
+  <script src="./tools/images.js"></script>
+  <script src="./tools/pdf.js"></script>
+  <script src="./tools/dev.js"></script>
+  <script src="./tools/files.js"></script>
+  <script src="./tools/text.js"></script>
+  <script src="./tools/media.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
